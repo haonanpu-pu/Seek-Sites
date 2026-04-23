@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Industry Insights · SEEK Biotechnology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+      .news-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+      .news-card { background: var(--bg-card); border: 1px solid var(--line); overflow: hidden; transition: all 0.3s ease; display: flex; flex-direction: column; }
+      .news-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+      .news-card .img { aspect-ratio: 16 / 10; background: linear-gradient(135deg, rgba(154,230,110,0.06), rgba(242,169,60,0.03)); position: relative; }
+      .news-card .img::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 20px 20px; opacity: 0.5; }
+      .news-card .img span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-mono); font-size: 10px; color: var(--ink-soft); letter-spacing: 0.15em; }
+      .news-card .body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+      .news-card .meta { display: flex; gap: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+      .news-card .meta .tag { color: var(--accent); }
+      .news-card .meta .date { color: var(--ink-soft); }
+      .news-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.3; margin-bottom: 10px; }
+      .news-card p { font-size: 13px; line-height: 1.55; color: var(--ink-dim); flex: 1; }
+      .news-filters { display: flex; gap: 12px; margin-bottom: 40px; }
+      .news-filter { padding: 8px 16px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--line-strong); color: var(--ink-dim); background: transparent; cursor: pointer; transition: all 0.25s; }
+      .news-filter.on, .news-filter:hover { border-color: var(--accent); color: var(--accent); }
+      @media (max-width: 960px) { .news-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body data-nav="news">
+
+<nav class="site-nav">
+  <a href="../index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item" data-page="solution">
+      <a href="../solution/epc.html">Solution</a>
+      <div class="nav-dropdown">
+        <a href="../solution/epc.html">Circle Economy EPC</a>
+        <a href="../solution/carbon.html">Carbon Trading</a>
+        <a href="../solution/pyrolysis.html">Pyrolysis Systems</a>
+        <a href="../solution/fertilizer.html">Fertilizer Systems</a>
+        <a href="../solution/nutrition.html">Plant Nutrition</a>
+        <a href="../solution/soil.html">Soil Improvement</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="technology">
+      <a href="../technology/team.html">Technology</a>
+      <div class="nav-dropdown">
+        <a href="../technology/team.html">Expert Team</a>
+        <a href="../technology/honors.html">Honors &amp; Certifications</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="about">
+      <a href="../about/index.html">About</a>
+    </div>
+    <div class="nav-item active" data-page="news">
+      <a href="../news/index.html">News</a>
+      <div class="nav-dropdown">
+        <a href="../news/company.html">Company News</a>
+        <a href="../news/industry.html">Industry Insights</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="../responsibility/sustainability.html">Responsibility</a>
+      <div class="nav-dropdown">
+        <a href="../responsibility/sustainability.html">Sustainability</a>
+        <a href="../responsibility/community.html">Community Engagement</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="contact">
+      <a href="../contact/index.html">Contact</a>
+    </div>
+  </div>
+  <div class="lang"><span class="on">EN</span> · 中文</div>
+  <button class="nav-toggle" id="nav-toggle">Menu</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">News · Industry</div>
+    <h1 class="page-title">Perspectives on the <em>circular economy</em>.</h1>
+    <p class="page-lede">Policy analysis, market commentary, and research notes from SEEK's team on the industries we operate in.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="news-filters">
+      <a class="news-filter" href="index.html">All</a>
+      <a class="news-filter" href="company.html">Company News</a>
+      <a class="news-filter on" href="industry.html">Industry Insights</a>
+    </div>
+    <div class="news-grid">
+      <a class="news-card" href="#">
+        <div class="img" style="position:relative;"><img src="https://omo-oss-image.thefastimg.com/portal-saas/pg2025042415244441862/cms/image/9724b795-6ae5-40fa-a357-ee5a796f917c.jpg" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="meta"><span class="tag">INDUSTRY</span><span class="date">2026.02</span></div>
+          <h3>China's CCER market reopens: what circular economy projects need to know</h3>
+          <p>A breakdown of the renewed CCER mechanism, eligible methodologies, and implications for biochar and fertilizer projects.</p>
+        </div>
+      </a><a class="news-card" href="#">
+        <div class="img" style="position:relative;"><img src="https://omo-oss-image.thefastimg.com/portal-saas/pg2025042415244441862/cms/image/981e88ee-e8a7-4531-ae44-817112ed0f8a.jpg" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="meta"><span class="tag">INDUSTRY</span><span class="date">2025.12</span></div>
+          <h3>Biochar recognized as climate solution in latest IPCC working group report</h3>
+          <p>International climate science increasingly highlights biochar as a scalable negative-emissions technology.</p>
+        </div>
+      </a><a class="news-card" href="#">
+        <div class="img" style="position:relative;"><img src="https://omo-oss-image.thefastimg.com/portal-saas/pg2025042415244441862/cms/image/022db4bf-edcf-4187-af57-507a1475b112.jpg" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="meta"><span class="tag">INDUSTRY</span><span class="date">2025.10</span></div>
+          <h3>EU CBAM: implications for Asian agricultural exports</h3>
+          <p>How the EU Carbon Border Adjustment Mechanism creates new opportunities for low-carbon agricultural production in Asia.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>SEEK</span>
+      </div>
+      <p>Circular Economy Service Provider. Advancing the industrialization of resource recycling, pollution reduction, and sustainable agriculture since 2011.</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        3F, Building C, 1289 Xiangyang Road, Minhang District, Shanghai
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Solution</h4>
+      <ul>
+        <li><a href="../solution/epc.html">Circle Economy EPC</a></li>
+        <li><a href="../solution/pyrolysis.html">Pyrolysis Systems</a></li>
+        <li><a href="../solution/fertilizer.html">Fertilizer Systems</a></li>
+        <li><a href="../solution/soil.html">Soil Improvement</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about/index.html">About SEEK</a></li>
+        <li><a href="../technology/team.html">Expert Team</a></li>
+        <li><a href="../news/index.html">News</a></li>
+        <li><a href="../responsibility/sustainability.html">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+8640099337600">+86 400-993-7600</a></li>
+        <li><a href="mailto:export1@seekfertilizer.com">export1@seekfertilizer.com</a></li>
+        <li><a href="../contact/cooperation.html">Project Cooperation</a></li>
+        <li><a href="../contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 SEEK Biotechnology (Shanghai) Co., Ltd.</div>
+    <div class="mark">● CIRCULAR ECONOMY SERVICE PROVIDER</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" data-depth="1"></script>
+
+</body>
+</html>

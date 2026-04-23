@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact · SEEK Biotechnology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+      .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; }
+      .contact-info { display: flex; flex-direction: column; gap: 32px; }
+      .info-block { padding: 24px 0; border-top: 1px solid var(--line); }
+      .info-block:first-child { border-top: none; padding-top: 0; }
+      .info-block h3 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+      .info-block p { font-size: 15px; line-height: 1.6; color: var(--ink); }
+      .info-block p a { color: var(--ink); border-bottom: 1px solid var(--line-strong); transition: border-color 0.2s ease; }
+      .info-block p a:hover { border-color: var(--accent); color: var(--accent); }
+      .contact-form { background: var(--bg-card); border: 1px solid var(--line); padding: 40px; }
+      .form-group { margin-bottom: 20px; }
+      .form-group label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px; }
+      .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--ink); font-family: var(--font-display); font-size: 15px; transition: border-color 0.2s; }
+      .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+      .form-group textarea { resize: vertical; min-height: 120px; }
+      @media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body data-nav="contact">
+
+<nav class="site-nav">
+  <a href="../index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item" data-page="solution">
+      <a href="../solution/epc.html">Solution</a>
+      <div class="nav-dropdown">
+        <a href="../solution/epc.html">Circle Economy EPC</a>
+        <a href="../solution/carbon.html">Carbon Trading</a>
+        <a href="../solution/pyrolysis.html">Pyrolysis Systems</a>
+        <a href="../solution/fertilizer.html">Fertilizer Systems</a>
+        <a href="../solution/nutrition.html">Plant Nutrition</a>
+        <a href="../solution/soil.html">Soil Improvement</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="technology">
+      <a href="../technology/team.html">Technology</a>
+      <div class="nav-dropdown">
+        <a href="../technology/team.html">Expert Team</a>
+        <a href="../technology/honors.html">Honors &amp; Certifications</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="about">
+      <a href="../about/index.html">About</a>
+    </div>
+    <div class="nav-item" data-page="news">
+      <a href="../news/index.html">News</a>
+      <div class="nav-dropdown">
+        <a href="../news/company.html">Company News</a>
+        <a href="../news/industry.html">Industry Insights</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="../responsibility/sustainability.html">Responsibility</a>
+      <div class="nav-dropdown">
+        <a href="../responsibility/sustainability.html">Sustainability</a>
+        <a href="../responsibility/community.html">Community Engagement</a>
+      </div>
+    </div>
+    <div class="nav-item active" data-page="contact">
+      <a href="../contact/index.html">Contact</a>
+    </div>
+  </div>
+  <div class="lang"><span class="on">EN</span> · 中文</div>
+  <button class="nav-toggle" id="nav-toggle">Menu</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Contact</div>
+    <h1 class="page-title">Let's talk about <em>circular economy</em>.</h1>
+    <p class="page-lede">Whether you're exploring a project, evaluating our technology, or interested in partnerships — we'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-block">
+          <h3>Headquarters</h3>
+          <p>3F, Building C, 1289 Xiangyang Road<br>Minhang District, Shanghai</p>
+        </div>
+        <div class="info-block">
+          <h3>Shanghai Factory</h3>
+          <p>2070 Lvxin Road, Lvxiang Town<br>Jinshan District, Shanghai</p>
+        </div>
+        <div class="info-block">
+          <h3>Phone</h3>
+          <p><a href="tel:+8640099337600">+86 400-993-7600</a><br><a href="tel:+862152962258">+86 21-52962258 / 52962268</a></p>
+        </div>
+        <div class="info-block">
+          <h3>Email</h3>
+          <p><a href="mailto:export1@seekfertilizer.com">export1@seekfertilizer.com</a></p>
+        </div>
+        <div class="info-block">
+          <h3>Quick Links</h3>
+          <p><a href="cooperation.html">Project Cooperation</a><br><a href="faq.html">Q&amp;A</a></p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group"><label>Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-group"><label>Organization</label><input type="text" placeholder="Company or institution"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group">
+          <label>Inquiry Type</label>
+          <select>
+            <option>Project Partnership</option>
+            <option>Product Information</option>
+            <option>Media / Research</option>
+            <option>General</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your project or question..."></textarea></div>
+        <button class="btn primary" type="button">Send Message <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>SEEK</span>
+      </div>
+      <p>Circular Economy Service Provider. Advancing the industrialization of resource recycling, pollution reduction, and sustainable agriculture since 2011.</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        3F, Building C, 1289 Xiangyang Road, Minhang District, Shanghai
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Solution</h4>
+      <ul>
+        <li><a href="../solution/epc.html">Circle Economy EPC</a></li>
+        <li><a href="../solution/pyrolysis.html">Pyrolysis Systems</a></li>
+        <li><a href="../solution/fertilizer.html">Fertilizer Systems</a></li>
+        <li><a href="../solution/soil.html">Soil Improvement</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about/index.html">About SEEK</a></li>
+        <li><a href="../technology/team.html">Expert Team</a></li>
+        <li><a href="../news/index.html">News</a></li>
+        <li><a href="../responsibility/sustainability.html">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+8640099337600">+86 400-993-7600</a></li>
+        <li><a href="mailto:export1@seekfertilizer.com">export1@seekfertilizer.com</a></li>
+        <li><a href="../contact/cooperation.html">Project Cooperation</a></li>
+        <li><a href="../contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 SEEK Biotechnology (Shanghai) Co., Ltd.</div>
+    <div class="mark">● CIRCULAR ECONOMY SERVICE PROVIDER</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" data-depth="1"></script>
+
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEEK Biotechnology · Circular Economy Service Provider</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* homepage-specific */
+  .hero {
+    min-height: 100vh;
+    padding: 120px var(--pad-x) 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .hero-copy { position: relative; z-index: 2; max-width: 520px; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(42px, 5.2vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .hero .lede {
+    font-size: 17px; line-height: 1.6; color: var(--ink-dim);
+    margin-bottom: 40px; max-width: 460px;
+  }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    padding-top: 32px; border-top: 1px solid var(--line-strong);
+  }
+  .stat .num {
+    font-family: var(--font-display); font-weight: 400; font-size: 36px;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .stat .num sup {
+    font-size: 14px; color: var(--accent); margin-left: 2px;
+    vertical-align: top; top: 8px; position: relative;
+  }
+  .stat .label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-dim); margin-top: 6px;
+  }
+
+  .canvas-wrap {
+    position: relative; z-index: 2; aspect-ratio: 1.1 / 1;
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgba(154, 230, 110, 0.03), rgba(242, 169, 60, 0.02));
+    border: 1px solid var(--line-strong); overflow: hidden;
+  }
+  #scene { width: 100%; height: 100%; display: block; cursor: grab; }
+  #scene:active { cursor: grabbing; }
+  .canvas-label {
+    position: absolute; top: 20px; left: 20px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-dim);
+    display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+  }
+  .canvas-label .live { color: var(--accent); display: flex; align-items: center; gap: 6px; }
+  .canvas-label .live::before {
+    content: ''; width: 6px; height: 6px; background: var(--accent);
+    border-radius: 50%; animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .canvas-ctrls {
+    position: absolute; bottom: 20px; right: 20px;
+    display: flex; gap: 10px;
+  }
+  .ctrl-btn {
+    background: rgba(10, 15, 13, 0.7); backdrop-filter: blur(8px);
+    border: 1px solid var(--line-strong); color: var(--ink-dim);
+    padding: 9px 14px; font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .ctrl-btn:hover { color: var(--ink); border-color: var(--accent); }
+  .ctrl-btn.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+  /* marquee logos bar */
+  .partners {
+    padding: 40px var(--pad-x);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 50px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .partners span.label { color: var(--accent); flex-shrink: 0; }
+  .partners .track { display: flex; gap: 60px; }
+  .partners .track span { flex-shrink: 0; }
+
+  /* solution grid */
+  .solution-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--line-strong); border: 1px solid var(--line-strong);
+  }
+  .sol-card {
+    background: var(--bg);
+    padding: 40px; min-height: 280px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: background 0.3s ease; position: relative; overflow: hidden;
+  }
+  .sol-card:hover { background: var(--bg-card); }
+  .sol-card::after {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle at top right, rgba(154, 230, 110, 0.15), transparent 70%);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .sol-card:hover::after { opacity: 1; }
+  .sol-card .idx {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+  .sol-card h3 {
+    font-family: var(--font-display); font-weight: 400; font-size: 28px;
+    line-height: 1.15; margin: 16px 0 12px; letter-spacing: -0.01em;
+  }
+  .sol-card p { font-size: 14px; line-height: 1.55; color: var(--ink-dim); }
+  .sol-card .link {
+    margin-top: 24px; font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-dim);
+    transition: color 0.3s ease;
+  }
+  .sol-card:hover .link { color: var(--accent); }
+
+  /* cases */
+  .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .case-card {
+    background: var(--bg-card); border: 1px solid var(--line);
+    overflow: hidden; transition: all 0.3s ease;
+  }
+  .case-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .case-card .img { aspect-ratio: 4 / 3; background: linear-gradient(135deg, rgba(154,230,110,0.08), rgba(242,169,60,0.04)); position: relative; }
+  .case-card .img::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 20px 20px; opacity: 0.5;
+  }
+  .case-card .img span {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: var(--font-mono); font-size: 10px; color: var(--ink-soft);
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .case-card .body { padding: 24px; }
+  .case-card .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+  .case-card h4 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin-bottom: 10px; }
+  .case-card p { font-size: 13px; line-height: 1.55; color: var(--ink-dim); }
+
+  /* CTA band */
+  .cta-band {
+    padding: 100px var(--pad-x); text-align: center;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .cta-band h2 {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: clamp(32px, 4.5vw, 56px); line-height: 1.1;
+    letter-spacing: -0.02em; max-width: 900px; margin: 0 auto 20px;
+  }
+  .cta-band h2 em { font-style: italic; color: var(--accent); }
+  .cta-band p { color: var(--ink-dim); max-width: 560px; margin: 0 auto 36px; font-size: 16px; line-height: 1.6; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .canvas-wrap { aspect-ratio: 1 / 1; }
+    .solution-grid, .cases-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat .num { font-size: 26px; }
+  }
+</style>
+</head>
+<body data-nav="">
+
+<nav class="site-nav">
+  <a href="./index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item" data-page="solution">
+      <a href="./solution/epc.html">Solution</a>
+      <div class="nav-dropdown">
+        <a href="./solution/epc.html">Circle Economy EPC</a>
+        <a href="./solution/carbon.html">Carbon Trading</a>
+        <a href="./solution/pyrolysis.html">Pyrolysis Systems</a>
+        <a href="./solution/fertilizer.html">Fertilizer Systems</a>
+        <a href="./solution/nutrition.html">Plant Nutrition</a>
+        <a href="./solution/soil.html">Soil Improvement</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="technology">
+      <a href="./technology/team.html">Technology</a>
+      <div class="nav-dropdown">
+        <a href="./technology/team.html">Expert Team</a>
+        <a href="./technology/honors.html">Honors &amp; Certifications</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="about">
+      <a href="./about/index.html">About</a>
+    </div>
+    <div class="nav-item" data-page="news">
+      <a href="./news/index.html">News</a>
+      <div class="nav-dropdown">
+        <a href="./news/company.html">Company News</a>
+        <a href="./news/industry.html">Industry Insights</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="./responsibility/sustainability.html">Responsibility</a>
+      <div class="nav-dropdown">
+        <a href="./responsibility/sustainability.html">Sustainability</a>
+        <a href="./responsibility/community.html">Community Engagement</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="contact">
+      <a href="./contact/index.html">Contact</a>
+    </div>
+  </div>
+  <div class="lang"><span class="on">EN</span> · 中文</div>
+  <button class="nav-toggle" id="nav-toggle">Menu</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Circular Economy · Since 2011</div>
+    <h1>Turning organic waste into <em>value</em>, at industrial scale.</h1>
+    <p class="lede">
+      SEEK Biotechnology is a national high-tech enterprise dedicated to advancing the industrialization of the circular economy — from intelligent pyrolysis to fertilizer production to soil remediation.
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="num">60<sup>+</sup></div><div class="label">Patents</div></div>
+      <div class="stat"><div class="num">10<sup>yr</sup></div><div class="label">Manufacturing</div></div>
+      <div class="stat"><div class="num">3000<sup>+</sup></div><div class="label">Clients</div></div>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="scene"></canvas>
+    <div class="canvas-label">
+      <div class="live">LIVE RENDER</div>
+      <div>MODEL · SPS-3000</div>
+      <div>DRAG TO ROTATE · SCROLL TO ZOOM</div>
+    </div>
+    <div class="canvas-ctrls">
+      <button class="ctrl-btn on" data-ctrl="rotate" data-target="scene">Auto-Rotate</button>
+      <button class="ctrl-btn" data-ctrl="reset" data-target="scene">Reset View</button>
+    </div>
+  </div>
+</section>
+
+<section class="partners">
+  <span class="label">Trusted by · </span>
+  <div class="track">
+    <span>Shanghai Jinshan Gov.</span>
+    <span>Guizhou Tobacco Co.</span>
+    <span>Vietnam EPC</span>
+    <span>Ministry of Agriculture</span>
+    <span>100+ Municipalities</span>
+    <span>3000+ Enterprises</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Our Solutions</div>
+      <h2>Full-lifecycle services for the <em>circular economy</em>.</h2>
+      <p>From planning and design, through engineering and construction, to operational management — SEEK delivers integrated solutions at every stage.</p>
+    </div>
+    <div class="solution-grid">
+      <a href="solution/epc.html" class="sol-card">
+        <div>
+          <div class="idx">01 / SERVICES</div>
+          <h3>Circle Economy EPC Services</h3>
+          <p>End-to-end engineering, procurement, and construction for governments, enterprises, and agricultural partners across the full project lifecycle.</p>
+        </div>
+        <div class="link">Explore →</div>
+      </a>
+      <a href="solution/pyrolysis.html" class="sol-card">
+        <div>
+          <div class="idx">02 / EQUIPMENT</div>
+          <h3>Intelligent Pyrolysis Systems</h3>
+          <p>Proprietary energy-saving pyrolysis and carbonization technology. Zero tar, zero wastewater, 40% lower energy consumption.</p>
+        </div>
+        <div class="link">Explore →</div>
+      </a>
+      <a href="solution/fertilizer.html" class="sol-card">
+        <div>
+          <div class="idx">03 / EQUIPMENT</div>
+          <h3>Intelligent Fertilizer Production</h3>
+          <p>Automated production lines transforming biochar output into high-performance organic fertilizers for large-scale agriculture.</p>
+        </div>
+        <div class="link">Explore →</div>
+      </a>
+      <a href="solution/carbon.html" class="sol-card">
+        <div>
+          <div class="idx">04 / SERVICES</div>
+          <h3>Carbon Trading Services</h3>
+          <p>Methodology, verification, and market access support for circular economy projects pursuing carbon credits and reduction certifications.</p>
+        </div>
+        <div class="link">Explore →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Classic Cases</div>
+      <h2>Real projects, measurable <em>impact</em>.</h2>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="img" style="position:relative;"><img src="https://omo-oss-image.thefastimg.com/portal-saas/pg2025042415244441862/cms/image/9724b795-6ae5-40fa-a357-ee5a796f917c.jpg" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="tag">Domestic · EPC</div>
+          <h4>Jinshan Agricultural Circular Economy</h4>
+          <p>A government-enterprise joint initiative on a 6-hectare site, processing 100,000 tonnes of agricultural waste annually and producing 50,000 tonnes of fertilizer.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="img" style="position:relative;"><img src="https://omo-oss-image.thefastimg.com/portal-saas/pg2025042415244441862/cms/image/981e88ee-e8a7-4531-ae44-817112ed0f8a.jpg" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="tag">Domestic · BOT</div>
+          <h4>Guizhou Tobacco Circular Economy</h4>
+          <p>50-acre BOT project processing 600,000 tonnes of tobacco stalks and producing 300,000 tonnes of fertilizer, generating $82M in additional agricultural revenue.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="img" style="position:relative;"><img src="https://omo-oss-image.thefastimg.com/portal-saas/pg2025042415244441862/cms/image/022db4bf-edcf-4187-af57-507a1475b112.jpg" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="tag">International · EPC</div>
+          <h4>Vietnam Circular Economy EPC</h4>
+          <p>The first project of its kind in Southeast Asia — full-industry-chain services processing 100,000 tonnes of waste annually into 50,000 tonnes of fertilizer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>Resource recycling. Pollution reduction. <em>Sustainable</em> green development.</h2>
+  <p>Contact us to explore how SEEK can help your organization unlock the full potential of organic waste resource utilization.</p>
+  <a href="contact/index.html" class="btn primary">Start a Conversation <span class="arrow">→</span></a>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>SEEK</span>
+      </div>
+      <p>Circular Economy Service Provider. Advancing the industrialization of resource recycling, pollution reduction, and sustainable agriculture since 2011.</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        3F, Building C, 1289 Xiangyang Road, Minhang District, Shanghai
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Solution</h4>
+      <ul>
+        <li><a href="./solution/epc.html">Circle Economy EPC</a></li>
+        <li><a href="./solution/pyrolysis.html">Pyrolysis Systems</a></li>
+        <li><a href="./solution/fertilizer.html">Fertilizer Systems</a></li>
+        <li><a href="./solution/soil.html">Soil Improvement</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="./about/index.html">About SEEK</a></li>
+        <li><a href="./technology/team.html">Expert Team</a></li>
+        <li><a href="./news/index.html">News</a></li>
+        <li><a href="./responsibility/sustainability.html">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+8640099337600">+86 400-993-7600</a></li>
+        <li><a href="mailto:export1@seekfertilizer.com">export1@seekfertilizer.com</a></li>
+        <li><a href="./contact/cooperation.html">Project Cooperation</a></li>
+        <li><a href="./contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 SEEK Biotechnology (Shanghai) Co., Ltd.</div>
+    <div class="mark">● CIRCULAR ECONOMY SERVICE PROVIDER</div>
+  </div>
+</footer>
+
+<script src="assets/site.js" data-depth="0"></script>
+<script type="module">
+  import SEEK3D from './assets/models.js';
+  SEEK3D.init('scene', 'pyrolysis');
+</script>
+
+</body>
+</html>

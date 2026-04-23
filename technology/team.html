@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Expert Team · SEEK Biotechnology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+      .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .team-card { background: var(--bg-card); border: 1px solid var(--line); padding: 24px; transition: all 0.3s ease; }
+      .team-card:hover { border-color: var(--accent); }
+      .team-portrait { aspect-ratio: 1; background: linear-gradient(135deg, rgba(154,230,110,0.08), rgba(242,169,60,0.04)); margin-bottom: 20px; position: relative; display: flex; align-items: center; justify-content: center; }
+      .team-portrait span { font-family: var(--font-mono); font-size: 10px; color: var(--ink-soft); letter-spacing: 0.2em; }
+      .team-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 19px; margin-bottom: 4px; }
+      .team-card .role { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+      .team-card p { font-size: 13px; line-height: 1.55; color: var(--ink-dim); }
+      @media (max-width: 960px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 600px) { .team-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body data-nav="technology">
+
+<nav class="site-nav">
+  <a href="../index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item" data-page="solution">
+      <a href="../solution/epc.html">Solution</a>
+      <div class="nav-dropdown">
+        <a href="../solution/epc.html">Circle Economy EPC</a>
+        <a href="../solution/carbon.html">Carbon Trading</a>
+        <a href="../solution/pyrolysis.html">Pyrolysis Systems</a>
+        <a href="../solution/fertilizer.html">Fertilizer Systems</a>
+        <a href="../solution/nutrition.html">Plant Nutrition</a>
+        <a href="../solution/soil.html">Soil Improvement</a>
+      </div>
+    </div>
+    <div class="nav-item active" data-page="technology">
+      <a href="../technology/team.html">Technology</a>
+      <div class="nav-dropdown">
+        <a href="../technology/team.html">Expert Team</a>
+        <a href="../technology/honors.html">Honors &amp; Certifications</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="about">
+      <a href="../about/index.html">About</a>
+    </div>
+    <div class="nav-item" data-page="news">
+      <a href="../news/index.html">News</a>
+      <div class="nav-dropdown">
+        <a href="../news/company.html">Company News</a>
+        <a href="../news/industry.html">Industry Insights</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="../responsibility/sustainability.html">Responsibility</a>
+      <div class="nav-dropdown">
+        <a href="../responsibility/sustainability.html">Sustainability</a>
+        <a href="../responsibility/community.html">Community Engagement</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="contact">
+      <a href="../contact/index.html">Contact</a>
+    </div>
+  </div>
+  <div class="lang"><span class="on">EN</span> · 中文</div>
+  <button class="nav-toggle" id="nav-toggle">Menu</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Technology · Team</div>
+    <h1 class="page-title">Fourteen years of <em>circular economy</em> engineering.</h1>
+    <p class="page-lede">SEEK's technical leadership combines academic research, industrial engineering, and hands-on project delivery. Our team spans pyrolysis chemistry, agricultural science, mechanical engineering, and sustainability policy.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Leadership</div>
+      <h2>A multidisciplinary <em>technical core</em>.</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-portrait" style="position:relative; overflow:hidden;"><img src="https://omo-oss-image.thefastimg.com/common/design/detail/ced114a9-11b0-4084-8e61-c220f9050cae.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:grayscale(0.3) contrast(0.95);"></div>
+        <h3>Dr. [Name 1]</h3>
+        <div class="role">Chief Scientist</div>
+        <p>Pyrolysis chemistry and thermal process engineering. 20+ years in industrial carbonization systems.</p>
+      </div><div class="team-card">
+        <div class="team-portrait" style="position:relative; overflow:hidden;"><img src="https://omo-oss-image.thefastimg.com/common/design/detail/fd39d3b0-c98f-4518-879c-8e03ce043937.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:grayscale(0.3) contrast(0.95);"></div>
+        <h3>Dr. [Name 2]</h3>
+        <div class="role">Chief Engineer</div>
+        <p>Mechanical systems design and manufacturing operations. Led development of the SPS and FPS equipment lines.</p>
+      </div><div class="team-card">
+        <div class="team-portrait" style="position:relative; overflow:hidden;"><img src="https://omo-oss-image.thefastimg.com/common/design/detail/6abba07a-1b01-40a6-858b-ce0118b7d243.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:grayscale(0.3) contrast(0.95);"></div>
+        <h3>Dr. [Name 3]</h3>
+        <div class="role">Agronomy Director</div>
+        <p>Soil science and crop nutrition. Partner research with China Agricultural University and regional institutions.</p>
+      </div><div class="team-card">
+        <div class="team-portrait" style="position:relative; overflow:hidden;"><img src="https://omo-oss-image.thefastimg.com/common/design/detail/4336cd4b-c4b0-46be-a546-1fbe53f47dd1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:grayscale(0.3) contrast(0.95);"></div>
+        <h3>Dr. [Name 4]</h3>
+        <div class="role">Sustainability Lead</div>
+        <p>Carbon methodology, MRV systems, and policy engagement across Chinese and international frameworks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">R&D Capabilities</div>
+      <h2>Where <em>innovation</em> happens.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="idx">01 / FEATURE</div>
+        <h3>Jinshan R&D Facility</h3>
+        <p>Full-scale pilot plant with on-site pyrolysis, granulation, and analytical labs for continuous product development.</p>
+      </div>
+      <div class="card">
+        <div class="idx">02 / FEATURE</div>
+        <h3>University Partnerships</h3>
+        <p>Active research collaborations with China Agricultural University, Shanghai Jiao Tong, and Tongji.</p>
+      </div>
+      <div class="card">
+        <div class="idx">03 / FEATURE</div>
+        <h3>International Exchange</h3>
+        <p>Technical exchange programs with partners in Southeast Asia and a growing presence in circular economy forums globally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="text-align: center; background: var(--bg-2);">
+  <div class="section-inner">
+    <h2 style="font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.15; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">Want to know more about our technology?</h2>
+    <p style="color: var(--ink-dim); max-width: 520px; margin: 0 auto 32px; font-size: 15px; line-height: 1.6;">We welcome academic and industry collaborators on pyrolysis, soil science, and carbon methodology.</p>
+    <a href="../contact/cooperation.html" class="btn primary">Propose a Collaboration <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>SEEK</span>
+      </div>
+      <p>Circular Economy Service Provider. Advancing the industrialization of resource recycling, pollution reduction, and sustainable agriculture since 2011.</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        3F, Building C, 1289 Xiangyang Road, Minhang District, Shanghai
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Solution</h4>
+      <ul>
+        <li><a href="../solution/epc.html">Circle Economy EPC</a></li>
+        <li><a href="../solution/pyrolysis.html">Pyrolysis Systems</a></li>
+        <li><a href="../solution/fertilizer.html">Fertilizer Systems</a></li>
+        <li><a href="../solution/soil.html">Soil Improvement</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about/index.html">About SEEK</a></li>
+        <li><a href="../technology/team.html">Expert Team</a></li>
+        <li><a href="../news/index.html">News</a></li>
+        <li><a href="../responsibility/sustainability.html">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+8640099337600">+86 400-993-7600</a></li>
+        <li><a href="mailto:export1@seekfertilizer.com">export1@seekfertilizer.com</a></li>
+        <li><a href="../contact/cooperation.html">Project Cooperation</a></li>
+        <li><a href="../contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 SEEK Biotechnology (Shanghai) Co., Ltd.</div>
+    <div class="mark">● CIRCULAR ECONOMY SERVICE PROVIDER</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" data-depth="1"></script>
+
+</body>
+</html>

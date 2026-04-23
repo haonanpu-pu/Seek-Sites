@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Intelligent Fertilizer Production · SEEK Biotechnology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .device-section {
+    padding: 80px var(--pad-x);
+    border-bottom: 1px solid var(--line);
+  }
+  .device-inner { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+  .device-canvas {
+    aspect-ratio: 1.1 / 1; position: relative;
+    background: linear-gradient(135deg, rgba(154,230,110,0.03), rgba(242,169,60,0.02));
+    border: 1px solid var(--line-strong); overflow: hidden;
+  }
+  .device-canvas canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  .device-canvas canvas:active { cursor: grabbing; }
+  .canvas-label { position: absolute; top: 20px; left: 20px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-dim); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+  .canvas-label .live { color: var(--accent); display: flex; align-items: center; gap: 6px; }
+  .canvas-label .live::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .canvas-ctrls { position: absolute; bottom: 20px; right: 20px; display: flex; gap: 10px; }
+  .ctrl-btn { background: rgba(10,15,13,0.7); backdrop-filter: blur(8px); border: 1px solid var(--line-strong); color: var(--ink-dim); padding: 9px 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease; }
+  .ctrl-btn:hover { color: var(--ink); border-color: var(--accent); }
+  .ctrl-btn.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+  .spec-list { display: flex; flex-direction: column; }
+  .spec-item { padding: 24px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 40px 1fr 120px; gap: 20px; align-items: baseline; }
+  .spec-item:last-child { border-bottom: none; }
+  .spec-item .idx { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+  .spec-item .title { font-family: var(--font-display); font-weight: 500; font-size: 18px; margin-bottom: 6px; }
+  .spec-item .desc { font-size: 13px; line-height: 1.55; color: var(--ink-dim); }
+  .spec-item .metric { font-family: var(--font-mono); font-size: 11px; color: var(--ink-dim); text-align: right; }
+  .spec-item .metric strong { display: block; font-size: 22px; color: var(--ink); font-weight: 400; font-family: var(--font-display); }
+
+  @media (max-width: 960px) {
+    .device-inner { grid-template-columns: 1fr; }
+    .spec-item { grid-template-columns: 30px 1fr; }
+    .spec-item .metric { grid-column: 2; text-align: left; }
+  }
+</style>
+</head>
+<body data-nav="solution">
+
+<nav class="site-nav">
+  <a href="../index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item active" data-page="solution">
+      <a href="../solution/epc.html">Solution</a>
+      <div class="nav-dropdown">
+        <a href="../solution/epc.html">Circle Economy EPC</a>
+        <a href="../solution/carbon.html">Carbon Trading</a>
+        <a href="../solution/pyrolysis.html">Pyrolysis Systems</a>
+        <a href="../solution/fertilizer.html">Fertilizer Systems</a>
+        <a href="../solution/nutrition.html">Plant Nutrition</a>
+        <a href="../solution/soil.html">Soil Improvement</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="technology">
+      <a href="../technology/team.html">Technology</a>
+      <div class="nav-dropdown">
+        <a href="../technology/team.html">Expert Team</a>
+        <a href="../technology/honors.html">Honors &amp; Certifications</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="about">
+      <a href="../about/index.html">About</a>
+    </div>
+    <div class="nav-item" data-page="news">
+      <a href="../news/index.html">News</a>
+      <div class="nav-dropdown">
+        <a href="../news/company.html">Company News</a>
+        <a href="../news/industry.html">Industry Insights</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="../responsibility/sustainability.html">Responsibility</a>
+      <div class="nav-dropdown">
+        <a href="../responsibility/sustainability.html">Sustainability</a>
+        <a href="../responsibility/community.html">Community Engagement</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="contact">
+      <a href="../contact/index.html">Contact</a>
+    </div>
+  </div>
+  <div class="lang"><span class="on">EN</span> · 中文</div>
+  <button class="nav-toggle" id="nav-toggle">Menu</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Solution · 04 · FPS-5000</div>
+    <h1 class="page-title">From biochar to <em>finished fertilizer</em>, in one continuous line.</h1>
+    <p class="page-lede">SEEK's fertilizer production systems transform biochar output into granulated, bagged, high-performance organic fertilizers. Fully automated, and designed to integrate directly with our pyrolysis upstream.</p>
+  </div>
+</section>
+
+<section class="device-section">
+  <div class="device-inner">
+    <div class="device-canvas">
+      <canvas id="scene-fert"></canvas>
+      <div class="canvas-label">
+        <div class="live">LIVE RENDER</div>
+        <div>DRAG · SCROLL · EXPLORE</div>
+      </div>
+      <div class="canvas-ctrls">
+        <button class="ctrl-btn on" data-ctrl="rotate" data-target="scene-fert">Auto-Rotate</button>
+        <button class="ctrl-btn" data-ctrl="reset" data-target="scene-fert">Reset</button>
+      </div>
+    </div>
+    <div class="spec-list">
+      <div class="spec-item">
+        <div class="idx">01</div>
+        <div>
+          <div class="title">Blending & Formulation</div>
+          <div class="desc">Multi-stream feed with programmable NPK ratios and micronutrient dosing for crop-specific formulations.</div>
+        </div>
+        <div class="metric"><strong>12+</strong>formulations</div>
+      </div>
+      <div class="spec-item">
+        <div class="idx">02</div>
+        <div>
+          <div class="title">Drum Granulation</div>
+          <div class="desc">High-capacity rotary drum with adjustable moisture and binder systems for consistent granule quality.</div>
+        </div>
+        <div class="metric"><strong>2–5mm</strong>granule size</div>
+      </div>
+      <div class="spec-item">
+        <div class="idx">03</div>
+        <div>
+          <div class="title">Drying & Cooling</div>
+          <div class="desc">Two-stage heat exchange using recovered thermal energy from the pyrolysis upstream.</div>
+        </div>
+        <div class="metric"><strong>40%</strong>energy saving</div>
+      </div>
+      <div class="spec-item">
+        <div class="idx">04</div>
+        <div>
+          <div class="title">Bagging & Palletizing</div>
+          <div class="desc">Automated weighing, bagging, and palletizing line compatible with 25kg, 50kg, and bulk 1-tonne formats.</div>
+        </div>
+        <div class="metric"><strong>50 kt/y</strong>packaged</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module">
+  import SEEK3D from '../assets/models.js';
+  SEEK3D.init('scene-fert', 'fertilizer');
+</script><section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Agronomic performance</div>
+      <h2>Fertilizers that <em>soil loves</em>.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="idx">01 / FEATURE</div>
+        <h3>Long-term Soil Carbon</h3>
+        <p>Biochar-based fertilizers sequester carbon while improving soil structure, water retention, and microbial activity.</p>
+      </div>
+      <div class="card">
+        <div class="idx">02 / FEATURE</div>
+        <h3>Yield & Quality Uplift</h3>
+        <p>Field trials across Guizhou tobacco, Shanghai vegetables, and Vietnamese rice show 8–15% yield improvements.</p>
+      </div>
+      <div class="card">
+        <div class="idx">03 / FEATURE</div>
+        <h3>Regulatory Compliance</h3>
+        <p>Products certified under Chinese organic fertilizer standards (NY/T 525) and equivalent international norms.</p>
+      </div>
+    </div>
+  </div>
+</section><section class="section" style="text-align: center; background: var(--bg-2);">
+  <div class="section-inner">
+    <h2 style="font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.15; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">Interested in SEEK fertilizer?</h2>
+    <p style="color: var(--ink-dim); max-width: 520px; margin: 0 auto 32px; font-size: 15px; line-height: 1.6;">Request product samples, soil compatibility analysis, or white-label production partnerships.</p>
+    <a href="../contact/cooperation.html" class="btn primary">Request Information <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>SEEK</span>
+      </div>
+      <p>Circular Economy Service Provider. Advancing the industrialization of resource recycling, pollution reduction, and sustainable agriculture since 2011.</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        3F, Building C, 1289 Xiangyang Road, Minhang District, Shanghai
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Solution</h4>
+      <ul>
+        <li><a href="../solution/epc.html">Circle Economy EPC</a></li>
+        <li><a href="../solution/pyrolysis.html">Pyrolysis Systems</a></li>
+        <li><a href="../solution/fertilizer.html">Fertilizer Systems</a></li>
+        <li><a href="../solution/soil.html">Soil Improvement</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about/index.html">About SEEK</a></li>
+        <li><a href="../technology/team.html">Expert Team</a></li>
+        <li><a href="../news/index.html">News</a></li>
+        <li><a href="../responsibility/sustainability.html">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+8640099337600">+86 400-993-7600</a></li>
+        <li><a href="mailto:export1@seekfertilizer.com">export1@seekfertilizer.com</a></li>
+        <li><a href="../contact/cooperation.html">Project Cooperation</a></li>
+        <li><a href="../contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 SEEK Biotechnology (Shanghai) Co., Ltd.</div>
+    <div class="mark">● CIRCULAR ECONOMY SERVICE PROVIDER</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" data-depth="1"></script>
+
+</body>
+</html>
